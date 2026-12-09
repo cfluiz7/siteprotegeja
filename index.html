@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Protege Já — Câmeras de segurança Wi-Fi e apoio acadêmico responsável, com atendimento direto pelo WhatsApp." />
+<meta name="theme-color" content="#071b10" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Protege Já — Proteção e apoio, sem complicação" />
+<meta property="og:description" content="Câmeras Wi-Fi e apoio acadêmico responsável, com atendimento direto pelo WhatsApp." />
+<link rel="icon" href="data:," />
+<title>Protege Já — Câmera de segurança e ajuda acadêmica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF2EB;
+    --bg-2:#DCE9DE;
+    --surface:#FFFFFF;
+    --surface-glass:rgba(255,255,255,.82);
+    --surface-2:#F1F7F2;
+    --ink:#0C2313;
+    --ink-2:#24382A;
+    --muted:#536858;
+    --line:#CFE0D3;
+    --green:#0B6B2F;
+    --green-dark:#073D1C;
+    --green-mid:#128A3E;
+    --green-bright:#1DB954;
+    --green-soft:#E3F2E6;
+    --wa:#128C4B;
+    --wa-dark:#0E6E3A;
+    --amber:#FFB020;
+    --amber-soft:rgba(255,176,32,.16);
+    --radius:22px;
+    --shadow:0 18px 44px rgba(7,61,28,.12);
+    --shadow-sm:0 6px 20px rgba(7,61,28,.07);
+    --shadow-lg:0 28px 64px rgba(7,61,28,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#08110A;
+      --bg-2:#0D1910;
+      --surface:#122117;
+      --surface-glass:rgba(18,33,23,.82);
+      --surface-2:#182B1E;
+      --ink:#EDF7EF;
+      --ink-2:#D6E8D9;
+      --muted:#9AB3A0;
+      --line:#233B29;
+      --green:#2ECC71;
+      --green-dark:#A7E8BE;
+      --green-mid:#2ECC71;
+      --green-soft:#1B3624;
+      --shadow:0 18px 44px rgba(0,0,0,.48);
+      --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+      --shadow-lg:0 28px 64px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#08110A;
+    --bg-2:#0D1910;
+    --surface:#122117;
+    --surface-glass:rgba(18,33,23,.82);
+    --surface-2:#182B1E;
+    --ink:#EDF7EF;
+    --ink-2:#D6E8D9;
+    --muted:#9AB3A0;
+    --line:#233B29;
+    --green:#2ECC71;
+    --green-dark:#A7E8BE;
+    --green-mid:#2ECC71;
+    --green-soft:#1B3624;
+    --shadow:0 18px 44px rgba(0,0,0,.48);
+    --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    --shadow-lg:0 28px 64px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -5%, rgba(29,185,84,.10), transparent 60%),
+      radial-gradient(900px 500px at 92% 15%, rgba(255,176,32,.08), transparent 58%),
+      var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  a{color:inherit}
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]), textarea{ min-height:44px; }
+  :focus-visible{ outline:3px solid var(--green-bright); outline-offset:2px; }
+
+  /* Top scroll progress */
+  .scroll-progress{
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+    background:transparent;pointer-events:none;
+  }
+  .scroll-progress-bar{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--green), var(--green-bright), var(--amber));
+    transform-origin:left center;
+    box-shadow:0 0 12px rgba(29,185,84,.55);
+  }
+
+  /* Sticky Glass Header */
+  .topbar-wrap{
+    position:sticky;top:0;z-index:60;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    background:rgba(234,242,235,.72);
+    border-bottom:1px solid transparent;
+    transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .topbar-wrap{ background:rgba(8,17,10,.72); }
+  }
+  :root[data-theme="dark"] .topbar-wrap{ background:rgba(8,17,10,.72); }
+  body.is-scrolled .topbar-wrap{
+    background:var(--surface-glass);
+    border-bottom-color:var(--line);
+    box-shadow:0 8px 28px rgba(7,61,28,.08);
+  }
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px 56px}
+  .topbar{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 18px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+  .brand-mark{
+    width:42px;height:42px;border-radius:13px;background:var(--green-dark);color:#fff;
+    display:grid;place-items:center;flex:0 0 auto;
+    box-shadow:0 6px 14px rgba(11,107,47,.25);
+    transition:transform .2s ease;
+  }
+  .brand:hover .brand-mark{transform:scale(1.04) rotate(-2deg)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .brand-mark{background:#1DB954;color:#06160B} }
+  :root[data-theme="dark"] .brand-mark{background:#1DB954;color:#06160B}
+  .brand-mark svg{width:23px;height:23px}
+  .brand-text{line-height:1.05}
+  .brand-text strong{font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;letter-spacing:-.02em;display:block;white-space:nowrap}
+  .brand-text span{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+  .topnav{display:flex;align-items:center;gap:4px}
+  .topnav a{
+    text-decoration:none;font-size:13.5px;font-weight:700;color:var(--muted);
+    padding:8px 12px;border-radius:999px;transition:color .2s, background .2s;
+    min-height:auto;white-space:nowrap;
+  }
+  .topnav a:hover{color:var(--ink);background:var(--surface-2)}
+  @media (max-width:860px){ .topnav{display:none} }
+
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .theme-btn{
+    width:42px;height:42px;min-height:42px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);cursor:pointer;
+    display:grid;place-items:center;box-shadow:var(--shadow-sm);
+    transition:transform .15s, border-color .2s;
+  }
+  .theme-btn:hover{border-color:var(--green);transform:translateY(-1px)}
+  .theme-btn svg{width:18px;height:18px}
+
+  .top-wa{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px;font-weight:800;font-size:13.5px;box-shadow:var(--shadow-sm);white-space:nowrap;
+    transition:transform .15s, border-color .2s, box-shadow .2s;
+  }
+  .top-wa:hover{transform:translateY(-1px);border-color:var(--green);box-shadow:var(--shadow)}
+  .top-wa i{
+    width:8px;height:8px;border-radius:50%;background:#22C55E;display:block;
+    box-shadow:0 0 0 4px rgba(34,197,94,.20);animation:pulseDot 2.2s infinite;
+  }
+  @keyframes pulseDot{
+    0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+    50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}
+  }
+  @media (max-width:600px){
+    .topbar{padding:10px 14px;gap:8px}
+    .brand{gap:8px}
+    .brand-mark{width:36px;height:36px;border-radius:11px}
+    .brand-mark svg{width:20px;height:20px}
+    .brand-text strong{font-size:17px}
+    .brand-text span{font-size:11px}
+    .top-actions{gap:6px}
+    .theme-btn{width:38px;height:38px;min-height:38px}
+    .wa-label{display:none}
+    .top-wa{padding:8px 11px;font-size:12.5px;min-height:38px}
+  }
+  @media (max-width:410px){
+    .brand-text span{display:none}
+  }
+
+  /* ================= PARALLAX HERO STAGE ================= */
+  .hero{margin-top:12px;position:relative}
+  .hero-stage{
+    position:relative;border-radius:28px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow-lg);
+    min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;
+    background:#0A2513;
+  }
+  @media (max-width:680px){ .hero-stage{min-height:430px;border-radius:22px} }
+
+  .parallax-media-wrap{
+    position:absolute;inset:-24% 0;z-index:1;pointer-events:none;
+    will-change:transform;
+  }
+  .parallax-media-wrap img{
+    width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block;
+    transform:scale(1.04);
+  }
+  .hero-scrim{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(5,22,12,.06) 0%, rgba(5,22,12,.38) 38%, rgba(5,22,12,.86) 76%, rgba(5,22,12,.96) 100%),
+      radial-gradient(640px 340px at 78% 22%, rgba(29,185,84,.16), transparent 65%);
+  }
+
+  /* Ambient radar wave / parallax light layer */
+  .hero-radar{
+    position:absolute;top:12%;right:16%;width:220px;height:220px;z-index:2;pointer-events:none;
+    opacity:.45;will-change:transform;
+  }
+  @media (max-width:700px){ .hero-radar{width:140px;height:140px;top:6%;right:8%} }
+  .radar-ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1.5px dashed rgba(46,204,113,.5);
+    animation:radarSpin 22s linear infinite;
+  }
+  .radar-ring.r2{inset:24px;border-style:solid;border-color:rgba(255,255,255,.2);animation-direction:reverse;animation-duration:15s}
+  @keyframes radarSpin{to{transform:rotate(360deg)}}
+
+  /* Floating Parallax HUD chips */
+  .hud-layer{
+    position:absolute;inset:0;z-index:3;pointer-events:none;
+  }
+  .hud-chip{
+    position:absolute;
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(10,27,16,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    color:#ECFDF3;border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+    will-change:transform;
+  }
+  .hud-chip .live-dot{width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 8px #2ECC71}
+  .hud-chip.c1{top:22px;left:22px}
+  .hud-chip.c2{top:22px;right:22px;background:rgba(255,176,32,.18);border-color:rgba(255,209,102,.35);color:#FFF5D6}
+  @media (max-width:620px){
+    .hud-chip{font-size:11.5px;padding:6px 11px}
+    .hud-chip.c1{top:12px;left:12px}
+    .hud-chip.c2{top:12px;right:12px}
+  }
+
+  /* Hero Foreground Content */
+  .hero-overlay-copy{
+    position:relative;z-index:4;
+    padding:96px 28px 30px;
+    text-align:center;color:#FFFFFF;
+    will-change:transform;
+  }
+  @media (max-width:620px){ .hero-overlay-copy{padding:68px 16px 22px} }
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(46,204,113,.16);border:1px solid rgba(46,204,113,.38);
+    color:#B9F6CE;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:6px 13px;border-radius:999px;margin-bottom:14px;
+  }
+  .hero-overlay-copy h1{
+    font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.03em;
+    font-size:clamp(32px,5.8vw,54px);line-height:.98;margin:0;
+    text-shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  .hero-overlay-copy h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg, #52F291, #C5FCE0);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-overlay-copy p{
+    margin:13px auto 0;max-width:590px;color:rgba(237,247,239,.88);
+    font-size:clamp(15px,2.2vw,17.5px);line-height:1.55;font-weight:500;
+  }
+  .hero-cta-row{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px;
+  }
+  .hero-btn{
+    border:0;cursor:pointer;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;
+    display:inline-flex;align-items:center;gap:9px;font-family:inherit;min-height:48px;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .hero-btn:hover{transform:translateY(-2px)}
+  .hero-btn svg{width:19px;height:19px}
+  .hero-btn-cam{
+    background:linear-gradient(135deg, #1DB954, #128A3E);color:#fff;
+    box-shadow:0 12px 28px rgba(29,185,84,.36);
+  }
+  .hero-btn-acad{
+    background:rgba(255,255,255,.12);color:#FFF8E7;
+    border:1.5px solid rgba(255,209,102,.5);
+    backdrop-filter:blur(10px);
+  }
+  .hero-btn-acad:hover{background:rgba(255,176,32,.22)}
+
+  .hero-badges{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;
+  }
+  .badge{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);border-radius:999px;color:#ECFDF3;
+    padding:7px 13px;font-size:12.5px;font-weight:700;display:inline-flex;gap:7px;align-items:center;
+  }
+  .badge svg{width:15px;height:15px;color:#52F291}
+
+  .scroll-cue{
+    display:inline-flex;align-items:center;gap:6px;margin-top:16px;
+    color:rgba(237,247,239,.72);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;
+    text-transform:uppercase;
+  }
+  .scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  /* ================= FUNNEL CARD ================= */
+  .funnel{
+    margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);overflow:hidden;position:relative;z-index:5;
+  }
+  .funnel-head{
+    padding:22px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  }
+  .funnel-head h2{font-family:"Archivo",sans-serif;font-size:22px;font-weight:900;letter-spacing:-.02em;margin:0;line-height:1.1}
+  .funnel-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .step-pill{
+    flex:0 0 auto;background:var(--green-soft);color:var(--green-dark);border:1px solid var(--line);
+    font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    padding:8px 12px;border-radius:999px;white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .step-pill{color:#B9F0C8} }
+  :root[data-theme="dark"] .step-pill{color:#B9F0C8}
+  .progress{height:7px;background:var(--surface-2);margin:16px 24px 0;border-radius:999px;overflow:hidden}
+  .progress-bar{
+    height:100%;background:linear-gradient(90deg, var(--green), var(--green-bright));
+    border-radius:999px;transition:width .35s cubic-bezier(.22,1,.36,1);width:12%;
+  }
+  .funnel-body{padding:22px 24px 24px}
+  @media (max-width:520px){
+    .funnel-body{padding:16px}
+    .funnel-head{padding:18px 16px 0}
+    .progress{margin-left:16px;margin-right:16px}
+  }
+
+  .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){ .choice-grid{grid-template-columns:1fr} }
+  .choice{
+    text-align:left;border:2px solid var(--line);background:var(--surface-2);border-radius:20px;
+    padding:20px;cursor:pointer;width:100%;position:relative;overflow:hidden;
+    transition:border-color .2s, transform .2s, box-shadow .2s, background .2s;
+  }
+  .choice:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shadow-sm);background:var(--surface)}
+  .choice:active{transform:scale(.99)}
+  .choice-icon{
+    width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;
+    transition:transform .2s ease;
+  }
+  .choice:hover .choice-icon{transform:scale(1.06)}
+  .choice-icon.green{background:var(--green-dark);color:#fff}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .choice-icon.green{background:#1DB954;color:#06160B} }
+  :root[data-theme="dark"] .choice-icon.green{background:#1DB954;color:#06160B}
+  .choice-icon.amber{background:#2B2110;color:#FFD166}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .choice-icon.amber{background:#3A2E12} }
+  :root[data-theme="dark"] .choice-icon.amber{background:#3A2E12}
+  .choice-icon svg{width:28px;height:28px}
+  .choice strong{font-family:"Archivo",sans-serif;font-size:20px;font-weight:900;display:block;line-height:1.1}
+  .choice span{display:block;margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:500}
+  .choice .cta{margin-top:15px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:var(--green)}
+  .choice .cta svg{width:16px;height:16px;transition:transform .2s}
+  .choice:hover .cta svg{transform:translateX(3px)}
+
+  .q-title{font-family:"Archivo",sans-serif;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin:2px 0 6px}
+  .q-sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 16px}
+  .options{display:grid;gap:10px}
+  .opt{
+    width:100%;text-align:left;display:flex;align-items:center;gap:12px;
+    background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 15px;cursor:pointer;
+    font-family:inherit;transition:border-color .15s, background .15s, transform .15s;
+  }
+  .opt:hover{border-color:var(--green);transform:translateX(2px)}
+  .opt.selected{border-color:var(--green);background:var(--green-soft)}
+  .opt .dot{
+    width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;background:var(--surface);
+  }
+  .opt.selected .dot{border-color:var(--green);background:var(--green)}
+  .opt.selected .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+  .opt b{font-size:15.5px;display:block;line-height:1.25}
+  .opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4;font-weight:500}
+  .opt .emoji-ico{font-size:20px;line-height:1;flex:0 0 auto}
+
+  .field label{font-weight:800;font-size:14px;display:block;margin-bottom:8px}
+  .field input, .field textarea{
+    width:100%;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;outline:none;
+    transition:border-color .15s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--green)}
+  .field + .field{margin-top:14px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+  .nav-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btn{
+    border:0;cursor:pointer;border-radius:999px;padding:13px 18px;font-weight:800;font-size:15px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:inherit;
+    min-height:48px;transition:transform .15s, background .15s, box-shadow .15s;
+  }
+  .btn:hover:not(:disabled){transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--green);color:#fff;flex:1}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .btn-wa{background:var(--wa);color:#fff;flex:1;font-size:16px;padding:15px 20px;box-shadow:0 10px 24px rgba(18,140,75,.30)}
+  .btn-wa:hover{background:var(--wa-dark);box-shadow:0 14px 28px rgba(18,140,75,.38)}
+
+  .wa-preview{
+    background:#0B141A;border-radius:18px;padding:14px;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:18px 18px;
+  }
+  @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .wa-preview{background:#E7DFD3;background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px)} }
+  :root[data-theme="light"] .wa-preview{background:#E7DFD3;background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px)}
+  .wa-bubble{
+    background:#fff;color:#111B21;border-radius:12px;border-top-left-radius:4px;padding:12px 13px 8px;
+    max-width:92%;box-shadow:0 2px 6px rgba(0,0,0,.12);white-space:pre-wrap;font-size:14.5px;line-height:1.55;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wa-bubble{background:#1F2C34;color:#E9EDEF} }
+  :root[data-theme="dark"] .wa-bubble{background:#1F2C34;color:#E9EDEF}
+  .wa-bubble time{display:block;text-align:right;font-size:11px;opacity:.6;margin-top:6px}
+  .summary-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .summary-list li{display:flex;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+  .summary-list li b{min-width:92px}
+  .summary-list li span{color:var(--muted)}
+
+  .direct{margin-top:16px;text-align:center;color:var(--muted);font-size:14.5px}
+  .direct a{font-weight:800;color:var(--green);text-underline-offset:3px}
+
+  /* ================= PARALLAX STORY BANDS ================= */
+  .section{margin-top:44px}
+  .parallax-showcase{
+    position:relative;border-radius:26px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    min-height:360px;display:flex;align-items:flex-end;
+    margin-bottom:18px;background:#081B0F;
+  }
+  @media (max-width:640px){ .parallax-showcase{min-height:310px;border-radius:22px} }
+  .parallax-showcase .parallax-media-wrap{inset:-24% 0}
+  .showcase-scrim-cam{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg, rgba(6,22,12,.08) 0%, rgba(6,22,12,.36) 45%, rgba(5,19,10,.92) 94%);
+  }
+  .showcase-scrim-acad{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg, rgba(14,32,20,.05) 0%, rgba(12,28,18,.40) 45%, rgba(10,25,16,.93) 94%);
+  }
+
+  .showcase-hud{
+    position:absolute;top:18px;left:18px;right:18px;z-index:3;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;pointer-events:none;
+  }
+  .showcase-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(10,24,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;
+    padding:7px 13px;color:#F0FDF4;font-size:12px;font-weight:800;
+    will-change:transform;
+  }
+  .showcase-pill.amber{background:rgba(43,33,16,.80);border-color:rgba(255,209,102,.35);color:#FFE8A3}
+  .showcase-pill i{width:7px;height:7px;border-radius:50%;background:#2ECC71}
+
+  .showcase-scrim-cam{background:linear-gradient(90deg,rgba(4,15,8,.72) 0%,rgba(4,15,8,.44) 54%,rgba(4,15,8,.10) 100%),linear-gradient(0deg,rgba(4,15,8,.90),rgba(4,15,8,.22) 68%)}
+  .showcase-scrim-acad{background:linear-gradient(90deg,rgba(4,15,8,.78) 0%,rgba(4,15,8,.48) 58%,rgba(4,15,8,.10) 100%),linear-gradient(0deg,rgba(4,15,8,.92),rgba(4,15,8,.24) 68%)}
+  .showcase-content{
+    position:relative;z-index:4;width:100%;
+    padding:28px;color:#fff;
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;
+    will-change:transform;
+  }
+  @media (max-width:640px){ .showcase-content{padding:20px} }
+  .showcase-text{max-width:650px}
+  .showcase-tag{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:#6EE7B7;margin-bottom:8px;
+  }
+  .showcase-tag.amber{color:#FFD166}
+  .showcase-content h2{
+    font-family:"Archivo",sans-serif;font-size:clamp(24px,3.8vw,34px);font-weight:900;
+    letter-spacing:-.025em;margin:0;line-height:1.06;
+  }
+  .showcase-content p{
+    margin:10px 0 0;color:rgba(237,247,239,.86);line-height:1.58;font-size:15px;
+  }
+  .showcase-cta{
+    flex:0 0 auto;border:0;cursor:pointer;border-radius:999px;padding:12px 20px;
+    background:#fff;color:#073D1C;font-weight:800;font-size:14px;font-family:inherit;
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;
+    box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .16s ease;
+  }
+  .showcase-cta:hover{transform:translateY(-2px)}
+  .showcase-cta.amber{background:var(--amber);color:#231804}
+
+  /* Grids & Cards */
+  .section-head{margin-bottom:16px}
+  .section-head h2{font-family:"Archivo",sans-serif;font-size:clamp(24px,3.5vw,30px);font-weight:900;letter-spacing:-.02em;margin:0;line-height:1.1}
+  .section-head p{margin:8px 0 0;color:var(--muted);line-height:1.6;font-size:15px;max-width:640px}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:780px){ .grid3{grid-template-columns:1fr 1fr} .grid2{grid-template-columns:1fr} }
+  @media (max-width:480px){ .grid3{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .24s cubic-bezier(.22,1,.36,1), box-shadow .24s ease, border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(18,138,62,.45)}
+  .card .ico{
+    width:44px;height:44px;border-radius:13px;background:var(--green-soft);color:var(--green);
+    display:grid;place-items:center;margin-bottom:12px;
+  }
+  .card .ico svg{width:22px;height:22px}
+  .card h3{margin:0;font-size:16px;font-weight:800;line-height:1.3}
+  .card p{margin:7px 0 0;color:var(--muted);font-size:14.2px;line-height:1.58}
+  .card ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  .card ul li{display:flex;gap:10px;font-size:14.5px;line-height:1.52}
+  .card ul li svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+  .ok{color:var(--green)} .no{color:#C2410C}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .no{color:#FB923C} }
+  :root[data-theme="dark"] .no{color:#FB923C}
+
+  /* Steps with parallax depth track */
+  .steps-wrap{position:relative}
+  .steps-track{
+    position:absolute;left:12%;right:12%;top:36px;height:2px;
+    background:repeating-linear-gradient(90deg, var(--green) 0 8px, transparent 8px 16px);
+    opacity:.35;z-index:0;pointer-events:none;
+  }
+  @media (max-width:700px){ .steps-track{display:none} }
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1}
+  @media (max-width:700px){ .steps{grid-template-columns:1fr} }
+  .step-card{will-change:transform}
+  .step-num{
+    width:38px;height:38px;border-radius:50%;background:var(--green-dark);color:#fff;display:grid;place-items:center;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:16px;margin-bottom:12px;
+    box-shadow:0 6px 16px rgba(11,107,47,.25);
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .step-num{background:#1DB954;color:#06160B} }
+  :root[data-theme="dark"] .step-num{background:#1DB954;color:#06160B}
+
+  /* Closing Parallax Panorama */
+  .closing{
+    margin-top:42px;
+    background:radial-gradient(circle at 20% 20%, rgba(46,204,113,.24), transparent 55%),
+               linear-gradient(135deg, #073D1C, #0D5C2B);
+    color:#fff;border-radius:28px;padding:38px 26px;text-align:center;overflow:hidden;position:relative;
+    box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.12);
+  }
+  .closing-orb{
+    position:absolute;border-radius:50%;pointer-events:none;will-change:transform;
+    background:radial-gradient(circle, rgba(82,242,145,.28), transparent 70%);
+  }
+  .closing-orb.o1{width:320px;height:320px;top:-120px;right:-60px}
+  .closing-orb.o2{width:240px;height:240px;bottom:-100px;left:-40px;background:radial-gradient(circle, rgba(255,176,32,.20), transparent 70%)}
+  .closing-inner{position:relative;z-index:2}
+  .closing h2{font-family:"Archivo",sans-serif;font-size:clamp(26px,4vw,34px);font-weight:900;letter-spacing:-.02em;margin:0;line-height:1.1}
+  .closing p{margin:12px auto 0;max-width:540px;color:rgba(255,255,255,.86);line-height:1.6;font-size:15.5px}
+  .closing-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+  .btn-light-outline{
+    background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.32);
+    backdrop-filter:blur(8px);
+  }
+  .btn-light-outline:hover{background:rgba(255,255,255,.20)}
+
+  footer{padding:26px 4px 12px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+  footer a{font-weight:800;color:var(--green);text-decoration:none}
+
+  /* Scroll Reveal Transitions */
+  [data-reveal]{
+    opacity:0;transform:translateY(22px);
+    transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  [data-reveal].is-visible{opacity:1;transform:none}
+
+  .hidden{display:none !important}
+  .fade{animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    [data-reveal]{opacity:1 !important;transform:none !important}
+    [data-parallax]{transform:none !important}
+  }
+
+  /* Art direction: a clear, editorial split hero with product imagery as the focus. */
+  .wrap,.topbar{max-width:1320px}
+  .hero{margin-top:18px}
+  .hero-stage{
+    min-height:570px;display:block;isolation:isolate;
+    background:radial-gradient(700px 420px at 85% 42%,rgba(41,196,105,.18),transparent 68%),#071b10;
+    border-color:rgba(141,218,166,.24);border-radius:30px;
+  }
+  .hero-stage>.parallax-media-wrap{inset:-5% 0 -5% 40%}
+  .hero-stage>.parallax-media-wrap img{object-position:68% 40%;transform:scale(1.08)}
+  .hero-scrim{
+    background:linear-gradient(90deg,#071b10 0%,rgba(7,27,16,.98) 28%,rgba(7,27,16,.78) 48%,rgba(7,27,16,.08) 82%),
+      linear-gradient(0deg,rgba(7,27,16,.62),transparent 45%);
+  }
+  .hero-overlay-copy{width:min(70%,840px);padding:76px 20px 54px clamp(36px,5.5vw,72px);text-align:left}
+  .hero-overlay-copy h1{font-size:clamp(40px,5.2vw,64px);line-height:.99;max-width:620px;letter-spacing:-.045em}
+  .hero-overlay-copy p{margin:17px 0 0;max-width:520px;font-size:clamp(16px,1.6vw,18px);line-height:1.65}
+  .hero-kicker{background:rgba(31,185,89,.14);border-color:rgba(111,235,155,.28);letter-spacing:.1em}
+  .hero-cta-row,.hero-badges{justify-content:flex-start}
+  .hero-cta-row{margin-top:24px}
+  .hero-btn{box-shadow:0 12px 28px rgba(0,0,0,.2)}
+  .hero-btn-cam{background:#20b85c}
+  .hero-btn-acad{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.32);color:#fff}
+  .hero-badges{margin-top:20px;gap:7px}
+  .badge{font-size:12px;background:rgba(4,19,11,.38);border-color:rgba(255,255,255,.18)}
+  .scroll-cue{margin-top:20px}
+  .funnel{margin-top:24px;border-radius:24px}
+  .section{margin-top:64px}
+  .parallax-showcase{min-height:390px;border-radius:28px}
+  .card{border-radius:22px}
+  .closing{margin-top:58px;border-radius:30px}
+  @media (max-width:900px){
+    .hero-stage{min-height:600px}
+    .hero-stage>.parallax-media-wrap{inset:-4% 0 -4% 28%}
+    .hero-overlay-copy{width:min(72%,680px);padding-left:36px}
+  }
+  @media (max-width:680px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .hero{margin-top:12px}
+    .hero-stage{min-height:690px;border-radius:24px;display:flex;justify-content:flex-end}
+    .hero-stage>.parallax-media-wrap{inset:-2% -4% 42% 8%}
+    .hero-stage>.parallax-media-wrap img{object-position:70% 40%;transform:scale(1.1)}
+    .hero-scrim{background:linear-gradient(180deg,rgba(7,27,16,.04) 0%,rgba(7,27,16,.14) 26%,rgba(7,27,16,.82) 49%,#071b10 66%,#071b10 100%)}
+    .hero-overlay-copy{width:100%;padding:250px 20px 24px;text-align:left}
+    .hero-overlay-copy h1{font-size:clamp(36px,10vw,48px);max-width:520px}
+    .hero-overlay-copy p{margin:12px 0 0;font-size:15.5px;line-height:1.55}
+    .hero-cta-row{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px}
+    .hero-btn{justify-content:center;width:100%;font-size:14px}
+    .hero-badges{gap:6px;margin-top:14px}
+    .badge{font-size:11px;padding:6px 9px}
+    .hero-radar{top:10%;right:14%;opacity:.65}
+    .hud-chip.c1{top:12px;left:12px}
+    .hud-chip.c2{top:12px;right:12px}
+    .scroll-cue{margin-top:13px}
+    .section{margin-top:48px}
+    .parallax-showcase{min-height:370px;border-radius:23px}
+    .showcase-hud{top:12px;left:12px;right:12px}
+    .showcase-pill{font-size:10.5px;padding:6px 9px}
+    .showcase-content{padding:18px}
+    .closing{margin-top:46px;padding:32px 20px}
+  }
+  @media (max-width:390px){
+    .hero-stage{min-height:720px}
+    .hero-overlay-copy{padding-top:240px}
+    .hero-kicker{font-size:10px}
+    .badge{font-size:10px}
+    .showcase-pill{font-size:9.5px}
+  }
+
+
+  /* Protege Já — direção cinematográfica e movimento em camadas */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#080D0A;--bg-2:#0B140E;--surface:#101A13;--surface-glass:rgba(9,16,11,.82);
+    --surface-2:#142219;--ink:#F0F5F0;--ink-2:#D3DED5;--muted:#A2B2A5;--line:rgba(174,207,182,.17);
+    --green:#21C765;--green-dark:#A7E8BE;--green-mid:#25C96A;--green-soft:rgba(34,197,94,.12);
+    --wa:#168B4C;--wa-dark:#0F6E3B;--shadow:0 24px 65px rgba(0,0,0,.36);--shadow-sm:0 12px 34px rgba(0,0,0,.23);
+    --shadow-lg:0 36px 100px rgba(0,0,0,.48);
+  }
+  body{
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(900px 520px at 4% 4%,rgba(31,185,89,.10),transparent 65%),
+      radial-gradient(740px 450px at 92% 25%,rgba(255,176,32,.055),transparent 65%),
+      linear-gradient(rgba(206,238,213,.026) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(206,238,213,.026) 1px,transparent 1px);
+    background-size:auto,auto,52px 52px,52px 52px;
+    background-attachment:fixed;
+  }
+  .topbar-wrap{background:rgba(7,12,9,.68);border-bottom-color:rgba(255,255,255,.055)}
+  body.is-scrolled .topbar-wrap{background:rgba(8,14,10,.91);border-bottom-color:var(--line);box-shadow:0 12px 35px rgba(0,0,0,.22)}
+  .brand-mark{background:linear-gradient(145deg,#20c765,#0e7438);box-shadow:0 8px 26px rgba(29,185,84,.25)}
+  .brand-text span,.topnav a{color:#9eafa2}
+  .top-wa,.theme-btn{background:rgba(255,255,255,.045);border-color:var(--line);color:var(--ink)}
+  .hero-stage{min-height:clamp(600px,65vw,760px);border-radius:32px;border-color:rgba(174,224,187,.18);box-shadow:0 38px 110px rgba(0,0,0,.45)}
+  .hero-stage>.parallax-media-wrap{inset:-7% 0 -7% 36%;filter:saturate(.78) contrast(1.04)}
+  .hero-stage>.parallax-media-wrap img{transform:scale(1.1);object-position:70% 42%}
+  .hero-scrim{background:linear-gradient(90deg,#080e0a 0%,rgba(8,14,10,.98) 24%,rgba(8,14,10,.82) 45%,rgba(8,14,10,.16) 82%),linear-gradient(0deg,rgba(8,14,10,.7),transparent 58%)}
+  .hero-radar{opacity:.55;filter:drop-shadow(0 0 28px rgba(35,210,105,.17))}
+  .hero-kicker{background:rgba(26,183,84,.12);border-color:rgba(91,225,138,.25);color:#b9f6ce}
+  .hero-overlay-copy{padding:clamp(72px,10vw,124px) 20px 60px clamp(32px,6vw,76px);animation:heroRise 1.05s cubic-bezier(.18,.72,.22,1) both}
+  @keyframes heroRise{from{opacity:0;transform:translate3d(0,24px,0);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+  .hero-overlay-copy h1{font-size:clamp(46px,5.3vw,72px);line-height:.98;letter-spacing:-.065em;max-width:820px;text-wrap:balance}
+  .hero-overlay-copy h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.055em;color:#a7efbd;background:linear-gradient(105deg,#7ee69e,#dbf9e3);-webkit-background-clip:text;background-clip:text}
+  .hero-overlay-copy p{max-width:490px;color:rgba(232,241,234,.78);font-size:clamp(16px,1.5vw,18px)}
+  .hero-btn,.btn,.showcase-cta,.top-wa{position:relative;isolation:isolate;overflow:hidden}
+  .hero-btn::before,.btn::before,.showcase-cta::before,.top-wa::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-130%) skewX(-18deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .hero-btn:hover::before,.btn:hover::before,.showcase-cta:hover::before,.top-wa:hover::before{transform:translateX(130%) skewX(-18deg)}
+  .hero-btn{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,filter .28s}
+  .hero-btn:hover{transform:translateY(-4px) scale(1.025);filter:brightness(1.08)}
+  .hero-btn:active,.btn:active,.showcase-cta:active{transform:scale(.97)}
+  .hero-btn-cam{background:linear-gradient(115deg,#25ce6b,#108447);box-shadow:0 16px 42px rgba(29,185,84,.27)}
+  .hero-btn-acad{background:rgba(255,255,255,.075);border-color:rgba(255,211,112,.38)}
+  .hero-badges{gap:9px}.badge{background:rgba(6,13,9,.48);border-color:rgba(255,255,255,.15);backdrop-filter:blur(14px)}
+  .funnel{background:linear-gradient(145deg,rgba(17,28,20,.98),rgba(10,17,12,.98));border-color:rgba(158,207,170,.2);box-shadow:0 28px 90px rgba(0,0,0,.36);border-radius:28px}
+  .funnel-head h2,.section-head h2,.q-title{letter-spacing:-.04em}
+  .step-pill{background:rgba(35,201,101,.13);border-color:rgba(78,222,132,.2);color:#b9f6ce}
+  .progress{background:rgba(255,255,255,.09)}
+  .progress-bar{background:linear-gradient(90deg,#12a84c,#51e98c);box-shadow:0 0 18px rgba(29,185,84,.36)}
+  .choice,.opt,.field input,.field textarea,.btn-ghost{background:rgba(255,255,255,.035);border-color:rgba(174,207,182,.17);color:var(--ink)}
+  .choice:hover,.opt:hover{background:rgba(31,185,89,.075);border-color:rgba(69,222,128,.55);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+  .choice-icon.green,.step-num{background:linear-gradient(145deg,#20c765,#0d6d34);color:#fff}
+  .choice-icon.amber{background:rgba(255,176,32,.13);color:#ffd166}
+  .choice .cta,.direct a{color:#72e69a}
+  .opt.selected{background:rgba(31,185,89,.12)}
+  .section{margin-top:clamp(64px,9vw,116px)}
+  .parallax-showcase{border-color:rgba(174,207,182,.19);box-shadow:0 28px 88px rgba(0,0,0,.38);border-radius:30px;transition:border-color .45s,box-shadow .45s}
+  .parallax-showcase:hover{border-color:rgba(81,221,132,.34);box-shadow:0 36px 100px rgba(0,0,0,.5)}
+  .parallax-showcase .parallax-media-wrap{filter:saturate(.78) contrast(1.04);transition:filter .8s,transform 1.2s cubic-bezier(.18,.72,.22,1)}
+  .parallax-showcase:hover .parallax-media-wrap{filter:saturate(1.02) contrast(1.08)}
+  .showcase-content h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;max-width:770px}
+  .showcase-content p{max-width:620px;color:rgba(241,247,242,.78)}
+  .showcase-tag{color:#73e99b}
+  .showcase-cta{background:#eaf6ed;color:#0b2312;box-shadow:0 12px 35px rgba(0,0,0,.3);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s}
+  .showcase-cta:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+  .showcase-cta.amber{background:#f4b93f;color:#211709}
+  .showcase-pill{background:rgba(7,15,10,.67);border-color:rgba(255,255,255,.17);backdrop-filter:blur(16px)}
+  .card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(18,29,21,.92),rgba(11,19,13,.92));border-color:rgba(174,207,182,.15);box-shadow:0 14px 42px rgba(0,0,0,.2);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .4s,background .4s}
+  .card::after{content:"";position:absolute;inset:-40%;pointer-events:none;opacity:0;transform:translate3d(-14%,10%,0);background:radial-gradient(circle at 50% 50%,rgba(39,206,103,.11),transparent 54%);transition:opacity .5s,transform .7s}
+  .card:hover{transform:translateY(-8px) scale(1.012);border-color:rgba(80,222,131,.38);box-shadow:0 28px 64px rgba(0,0,0,.38);background:linear-gradient(145deg,rgba(20,37,25,.98),rgba(12,22,15,.98))}
+  .card:hover::after{opacity:1;transform:translate3d(0,0,0)}
+  .card .ico{background:rgba(34,197,94,.13);color:#65dc8e}
+  .card h3,.card p,.card ul{position:relative;z-index:1}
+  .steps-track{background:repeating-linear-gradient(90deg,#31c96f 0 8px,transparent 8px 16px);opacity:.45}
+  .closing{background:radial-gradient(circle at 75% 22%,rgba(35,203,99,.22),transparent 38%),linear-gradient(135deg,#0a1710,#102b19 65%,#092012);border-color:rgba(129,222,154,.2);box-shadow:0 38px 100px rgba(0,0,0,.42)}
+  .closing h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em}.closing h2 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#a8efbd}
+  footer{color:#84958a}footer a{color:#76dc97}
+  .direct{padding:12px 0}
+  [data-reveal]{opacity:0;transform:translate3d(0,36px,0) scale(.985);filter:blur(8px);transition:opacity .8s cubic-bezier(.18,.72,.22,1),transform .8s cubic-bezier(.18,.72,.22,1),filter .8s cubic-bezier(.18,.72,.22,1);will-change:opacity,transform,filter}
+  [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  .section[data-reveal]{transition-duration:1s}
+  @media (hover:hover) and (pointer:fine){.hero-stage{transform-style:preserve-3d}.hero-overlay-copy{transform:translateZ(18px)}}
+  @media (max-width:900px){.hero-stage{min-height:650px}.hero-stage>.parallax-media-wrap{inset:-4% 0 -4% 26%}.hero-overlay-copy{width:min(78%,820px)}}
+  @media (max-width:680px){
+    body{background-attachment:scroll;background-size:auto,auto,42px 42px,42px 42px}
+    .topbar-wrap{background:rgba(7,12,9,.88)}
+    .hero-stage .hud-layer{display:none}
+    .hero-stage{min-height:710px;border-radius:24px}
+    .hero-stage>.parallax-media-wrap{inset:-1% -5% 45% 0;opacity:.95}
+    .hero-stage>.parallax-media-wrap img{object-position:70% 38%;transform:scale(1.13)}
+    .hero-scrim{background:linear-gradient(180deg,rgba(8,14,10,.08) 0%,rgba(8,14,10,.18) 20%,rgba(8,14,10,.88) 47%,#080e0a 68%,#080e0a 100%)}
+    .hero-overlay-copy{width:100%;padding:255px 20px 24px}
+    .hero-overlay-copy h1{font-size:clamp(42px,12vw,58px);line-height:.97}
+    .hero-overlay-copy p{font-size:15.5px;max-width:440px}
+    .hero-badges{display:grid;grid-template-columns:1fr 1fr;justify-content:start}.badge{justify-content:center;text-align:center}.badge:last-child{grid-column:1/-1}
+    .funnel{border-radius:22px}.parallax-showcase{min-height:430px;border-radius:24px}.showcase-content h2{font-size:clamp(30px,9vw,42px)}
+    .showcase-content{align-items:flex-start}.showcase-cta{width:100%;justify-content:center}.card:hover{transform:translateY(-3px)}
+    [data-reveal]{transform:translate3d(0,22px,0) scale(.99);filter:blur(5px)}
+    .closing{padding:36px 20px}.closing-actions{display:grid}.closing-actions .btn{width:100%}
+  }
+  @media (max-width:390px){.hero-stage{min-height:735px}.hero-overlay-copy{padding-top:242px}.hero-overlay-copy h1{font-size:42px}.hero-badges{grid-template-columns:1fr}.badge:last-child{grid-column:auto}}
+  @media (prefers-reduced-motion:reduce){body{background-attachment:scroll}.hero-overlay-copy{animation:none}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;will-change:auto}}
+
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgress"></div></div>
+
+<div class="topbar-wrap">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Protege Já">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <span class="brand-text"><strong>Protege Já</strong><span>@protegeja_ no Instagram</span></span>
+    </a>
+
+    <nav class="topnav" aria-label="Navegação rápida">
+      <a href="#funil">Monte seu pedido</a>
+      <a href="#cameras">Câmera Wi-Fi</a>
+      <a href="#academico">Ajuda acadêmica</a>
+      <a href="#como-funciona">Como funciona</a>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="top-wa" href="https://wa.me/5588993567435?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Protege%20J%C3%A1%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><i></i><span class="wa-label">WhatsApp •&nbsp;</span>(88) 99356-7435</a>
+    </div>
+  </header>
+</div>
+
+<div class="wrap">
+  <main id="top">
+    <!-- PARALLAX HERO -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero-stage" id="heroStage">
+        <div class="parallax-media-wrap" data-parallax data-speed="-0.16">
+          <img src="assets/hero-banner.webp" alt="Casa protegida com câmera de segurança Wi-Fi Protege Já com duas antenas e detecção de movimento" fetchpriority="high" />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-radar" data-parallax data-speed="0.14" aria-hidden="true">
+          <div class="radar-ring"></div>
+          <div class="radar-ring r2"></div>
+        </div>
+        <div class="hud-layer" aria-hidden="true">
+          <span class="hud-chip c1" data-parallax data-speed="0.18" data-mouse="12"><span class="live-dot"></span> Segurança &amp; Estudos</span>
+          <span class="hud-chip c2" data-parallax data-speed="0.12" data-mouse="-12">✦ Pedido em poucos passos</span>
+        </div>
+
+        <div class="hero-overlay-copy" data-parallax data-speed="0.06">
+          <span class="hero-kicker">Atendimento direto • @protegeja_</span>
+          <h1>Proteção em casa.<br><em>Apoio nos estudos.</em></h1>
+          <p>Câmeras Wi-Fi e ajuda acadêmica responsável, com atendimento direto pelo WhatsApp. Escolha o que você precisa e monte seu pedido em poucos passos.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="hero-btn hero-btn-cam" id="heroStartCam">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              Orçamento de câmera
+            </button>
+            <button type="button" class="hero-btn hero-btn-acad" id="heroStartAcad">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+              Ajuda acadêmica
+            </button>
+          </div>
+          <div class="hero-badges">
+            <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Pedido em poucos passos</span>
+            <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Orçamento sem compromisso</span>
+            <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg> Apoio acadêmico responsável</span>
+          </div>
+          <a class="scroll-cue" href="#funil">Monte seu pedido <span>↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNNEL -->
+    <section class="funnel" id="funil" aria-label="Monte seu pedido" data-reveal>
+      <div class="funnel-head">
+        <div>
+          <h2 id="funnelTitle">Monte seu pedido</h2>
+          <p id="funnelSub">Toque em uma opção para começar. No final, a mensagem já vai pronta para o WhatsApp.</p>
+        </div>
+        <span class="step-pill" id="stepPill">Início</span>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="funnel-body" id="funnelBody" aria-live="polite"></div>
+    </section>
+
+    <p class="direct">Prefere ir direto? <a href="https://wa.me/5588993567435?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Protege%20J%C3%A1%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp sem preencher →</a></p>
+
+    <!-- CAMERA DETAILS WITH PARALLAX SHOWCASE -->
+    <section class="section" id="cameras" aria-label="Sobre a câmera de segurança" data-reveal>
+      <div class="parallax-showcase" data-reveal>
+        <div class="parallax-media-wrap" data-parallax data-speed="-0.18">
+          <img src="assets/camera-night-scene.webp" alt="Câmera PTZ Wi-Fi monitorando entrada residencial à noite com visão noturna" loading="lazy" />
+        </div>
+        <div class="showcase-scrim-cam" aria-hidden="true"></div>
+        <div class="showcase-hud" aria-hidden="true">
+          <span class="showcase-pill" data-parallax data-speed="0.14"><i></i> Visão noturna &amp; Alerta ao vivo</span>
+          <span class="showcase-pill" data-parallax data-speed="0.08">PTZ 360° • À prova d'água</span>
+        </div>
+        <div class="showcase-content">
+          <div class="showcase-text">
+            <span class="showcase-tag">Proteção residencial e comercial</span>
+            <h2>Câmera de segurança Wi-Fi que você acompanha pelo celular</h2>
+            <p>Câmera branca PTZ com duas antenas e suporte de parede — gira para acompanhar o ambiente, avisa quando detecta movimento e funciona de dia e de noite, dentro ou fora de casa.</p>
+          </div>
+          <button type="button" class="showcase-cta" id="bandCamCta">Simular orçamento →</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <article class="card" data-reveal style="transition-delay:.04s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a7 7 0 0 1 14 0"/><path d="M8.5 16a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></div>
+          <h3>Detector de movimento</h3><p>Detectou movimento, ela te avisa. Você não precisa ficar olhando a câmera o tempo todo.</p>
+        </article>
+        <article class="card" data-reveal style="transition-delay:.09s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <h3>Aplicativo no celular</h3><p>Veja ao vivo de onde estiver, gire a câmera pelo app e reveja o que aconteceu.</p>
+        </article>
+        <article class="card" data-reveal style="transition-delay:.14s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></div>
+          <h3>Visão noturna</h3><p>Lente com LEDs para enxergar no escuro e continuar protegendo durante a noite.</p>
+        </article>
+        <article class="card" data-reveal style="transition-delay:.06s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.3 6 10.2A6 6 0 0 1 6 13.2C6 9.3 12 3 12 3z"/></svg></div>
+          <h3>À prova d'água</h3><p>Pode ficar na área externa, na entrada, no quintal ou na fachada do comércio.</p>
+        </article>
+        <article class="card" data-reveal style="transition-delay:.11s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></div>
+          <h3>Gira e acompanha — PTZ</h3><p>Não fica parada num canto só. Você movimenta para olhar para onde precisar.</p>
+        </article>
+        <article class="card" data-reveal style="transition-delay:.16s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 14 0"/><path d="M2 9.5a15 15 0 0 1 20 0"/></svg></div>
+          <h3>Wi-Fi com duas antenas</h3><p>Conexão sem fio com suporte de parede incluso, para instalar no ponto certo da casa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACADEMIC DETAILS WITH PARALLAX SHOWCASE -->
+    <section class="section" id="academico" aria-label="Sobre a ajuda acadêmica" data-reveal>
+      <div class="parallax-showcase" data-reveal>
+        <div class="parallax-media-wrap" data-parallax data-speed="-0.18">
+          <img src="assets/academic-study-scene.webp" alt="Mesa de estudos iluminada com notebook exibindo gráficos e documentos organizados" loading="lazy" />
+        </div>
+        <div class="showcase-scrim-acad" aria-hidden="true"></div>
+        <div class="showcase-hud" aria-hidden="true">
+          <span class="showcase-pill amber" data-parallax data-speed="0.14">ABNT • Slides • Extensão</span>
+          <span class="showcase-pill" data-parallax data-speed="0.08">100% dentro das regras</span>
+        </div>
+        <div class="showcase-content">
+          <div class="showcase-text">
+            <span class="showcase-tag amber">Organização técnica e mentoria</span>
+            <h2>Ajuda acadêmica — você continua sendo o autor</h2>
+            <p>Eu te ajudo a organizar, formatar e apresentar seu trabalho com qualidade. O conteúdo é seu: eu entro com a parte técnica e a orientação para você entregar bem feito e dentro das regras.</p>
+          </div>
+          <button type="button" class="showcase-cta amber" id="bandAcadCta">Solicitar ajuda →</button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <article class="card" data-reveal style="transition-delay:.04s">
+          <h3>Como eu ajudo</h3>
+          <ul>
+            <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Formatação ABNT</b> — capa, margens, citações, referências e sumário no padrão.</span></li>
+            <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Criação de slides</b> — apresentação limpa e bonita a partir do seu conteúdo.</span></li>
+            <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Revisão e ajustes</b> — organização do arquivo, PDF pronto para entregar.</span></li>
+            <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Trabalho de extensão e mentoria</b> — orientação passo a passo para você fazer o seu.</span></li>
+          </ul>
+        </article>
+        <article class="card" data-reveal style="transition-delay:.12s">
+          <h3>O que eu não faço</h3>
+          <ul>
+            <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Escrever TCC, artigo ou trabalho inteiro para você entregar como se fosse seu.</span></li>
+            <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Vender trabalho pronto ou fazer prova por outra pessoa.</span></li>
+          </ul>
+          <p style="margin-top:14px">Isso protege você de reprovação e problema na faculdade — e garante um trabalho que você consegue defender.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="como-funciona" aria-label="Como funciona" data-reveal>
+      <div class="section-head" data-reveal>
+        <h2>Como funciona</h2>
+        <p>Do primeiro clique até a conversa no WhatsApp em menos de 1 minuto.</p>
+      </div>
+      <div class="steps-wrap">
+        <div class="steps-track" aria-hidden="true"></div>
+        <div class="steps">
+          <article class="card step-card" data-reveal data-parallax data-speed="-0.03" style="transition-delay:.04s"><div class="step-num">1</div><h3>Escolha o que precisa</h3><p>Câmera de segurança ou ajuda acadêmica, aqui no topo da página.</p></article>
+          <article class="card step-card" data-reveal data-parallax data-speed="0.03" style="transition-delay:.10s"><div class="step-num">2</div><h3>Responda rapidinho</h3><p>São só 3 perguntas. Elas me ajudam a já chegar com o orçamento certo para você.</p></article>
+          <article class="card step-card" data-reveal data-parallax data-speed="-0.03" style="transition-delay:.16s"><div class="step-num">3</div><h3>Envie no WhatsApp</h3><p>A mensagem abre pronta no seu WhatsApp. É só tocar em enviar e a gente continua por lá.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING PARALLAX -->
+    <section class="closing" data-reveal>
+      <div class="closing-orb o1" data-parallax data-speed="0.16" aria-hidden="true"></div>
+      <div class="closing-orb o2" data-parallax data-speed="-0.14" aria-hidden="true"></div>
+      <div class="closing-inner">
+        <h2>Proteção que você pode confiar!</h2>
+        <p>Para sua casa, seu comércio e também para seus estudos: atendimento direto, orçamento claro e sem compromisso.</p>
+        <div class="closing-actions">
+          <a class="btn btn-wa" style="flex:none" href="#funil" id="closingStartBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.5-2.4 1.5-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Começar meu pedido
+          </a>
+          <a class="btn btn-light-outline" href="https://wa.me/5588993567435?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Protege%20J%C3%A1%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+            Ir direto para o WhatsApp →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Protege Já • <a href="https://www.instagram.com/protegeja_" target="_blank" rel="noopener">@protegeja_</a> • WhatsApp (88) 99356-7435<br>
+      Câmeras de segurança &nbsp;•&nbsp; Ajuda acadêmica dentro das regras
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* ============ THEME TOGGLE ============ */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var themeIcon = document.getElementById('themeIcon');
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('protegeja-theme'); } catch(e){}
+  if(savedTheme === 'light' || savedTheme === 'dark'){
+    root.setAttribute('data-theme', savedTheme);
+  }
+  function isDarkNow(){
+    var attr = root.getAttribute('data-theme');
+    if(attr === 'dark') return true;
+    if(attr === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncThemeIcon(){
+    if(isDarkNow()){
+      themeIcon.innerHTML = '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+      themeBtn.setAttribute('aria-label', 'Mudar para tema claro');
+    } else {
+      themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      themeBtn.setAttribute('aria-label', 'Mudar para tema escuro');
+    }
+  }
+  syncThemeIcon();
+  themeBtn.addEventListener('click', function(){
+    var next = isDarkNow() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('protegeja-theme', next); } catch(e){}
+    syncThemeIcon();
+  });
+
+  /* ============ PARALLAX & SCROLL REVEAL ENGINE ============ */
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var progressEl = document.getElementById('scrollProgress');
+  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var heroStage = document.getElementById('heroStage');
+  var mouseX = 0, mouseY = 0;
+
+  if(!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && heroStage){
+    heroStage.addEventListener('pointermove', function(e){
+      var r = heroStage.getBoundingClientRect();
+      mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    }, { passive: true });
+    heroStage.addEventListener('pointerleave', function(){
+      mouseX = 0; mouseY = 0;
+    }, { passive: true });
+  }
+
+  var ticking = false;
+  function updateParallax(){
+    ticking = false;
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.classList.toggle('is-scrolled', scrollY > 18);
+
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    if(progressEl && docH > 0){
+      var pct = Math.min(100, Math.max(0, (scrollY / docH) * 100));
+      progressEl.style.width = pct.toFixed(2) + '%';
+    }
+
+    if(reducedMotion) return;
+
+    var vh = window.innerHeight || 800;
+    var isMobile = window.innerWidth < 720;
+    var amp = isMobile ? 0.45 : 1;
+
+    for(var i = 0; i < parallaxEls.length; i++){
+      var el = parallaxEls[i];
+      var speed = parseFloat(el.getAttribute('data-speed') || '0');
+      var container = el.closest('.hero-stage, .parallax-showcase, .closing, .steps-wrap') || el;
+      var rect = container.getBoundingClientRect();
+      if(rect.bottom < -120 || rect.top > vh + 120) continue;
+
+      // Distance of container center from viewport center, clamped inside media buffer
+      var centerOffset = (rect.top + rect.height * 0.5) - (vh * 0.5);
+      var y = centerOffset * speed * amp;
+      if(el.classList.contains('parallax-media-wrap')){
+        var maxShift = (container.offsetHeight || 400) * 0.16;
+        if(y > maxShift) y = maxShift;
+        if(y < -maxShift) y = -maxShift;
+      }
+      if(isMobile && el.classList.contains('step-card')) y = 0;
+
+      var mFactor = parseFloat(el.getAttribute('data-mouse') || '0');
+      var mx = (!isMobile && mFactor) ? (mouseX * mFactor) : 0;
+      var my = (!isMobile && mFactor) ? (mouseY * mFactor * 0.6) : 0;
+
+      el.style.transform = 'translate3d(' + mx.toFixed(1) + 'px, ' + (y + my).toFixed(1) + 'px, 0)';
+    }
+  }
+
+  function requestTick(){
+    if(!ticking){
+      ticking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  }
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick, { passive: true });
+  updateParallax();
+
+  // Scroll Reveal Observer
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if(!reducedMotion && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        // Reverses the reveal on exit so sections transition in both directions.
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.12, rootMargin: '-8% 0px -12% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ============ WHATSAPP FUNNEL ============ */
+  var WA_NUMBER = "5588993567435";
+  var body = document.getElementById('funnelBody');
+  var pill = document.getElementById('stepPill');
+  var bar = document.getElementById('progressBar');
+  var titleEl = document.getElementById('funnelTitle');
+  var subEl = document.getElementById('funnelSub');
+
+  var state = {
+    flow: null,
+    step: 0,
+    camera: { local:"", qtd:"", instalacao:"", nome:"", obs:"" },
+    acad: { servico:"", prazo:"", tamanho:"", nome:"", obs:"" }
+  };
+
+  var cameraSteps = [
+    {
+      key:"local", title:"Onde você quer instalar?", sub:"Isso muda o ponto ideal e o tipo de instalação.",
+      options:[
+        {v:"Casa", d:"Residência, entrada, quintal ou garagem", icon:"🏠"},
+        {v:"Apartamento", d:"Porta de entrada, sacada ou área interna", icon:"🏢"},
+        {v:"Comércio / loja", d:"Loja, escritório, depósito ou balcão", icon:"🏪"},
+        {v:"Sítio / área externa", d:"Chácara, sítio, galpão ou área aberta", icon:"🌳"}
+      ]
+    },
+    {
+      key:"qtd", title:"Quantas câmeras você imagina?", sub:"Pode ser uma estimativa — a gente ajusta juntos no WhatsApp.",
+      options:[
+        {v:"1 câmera", d:"Só um ponto principal", icon:"1️⃣"},
+        {v:"2 a 4 câmeras", d:"Os pontos mais importantes", icon:"📷"},
+        {v:"5 ou mais câmeras", d:"Cobertura completa do local", icon:"🎥"},
+        {v:"Ainda não sei", d:"Quero ajuda para decidir", icon:"🤔"}
+      ]
+    },
+    {
+      key:"instalacao", title:"Você precisa de instalação?", sub:"Com suporte de parede incluso. Se preferir, só o equipamento também dá.",
+      options:[
+        {v:"Sim, preciso de instalação", d:"Quero tudo pronto e funcionando", icon:"🔧"},
+        {v:"Não, só o equipamento", d:"Eu mesmo instalo / já tenho quem instale", icon:"📦"},
+        {v:"Quero orientação para instalar", d:"Instalo com sua ajuda pelo WhatsApp", icon:"💬"}
+      ]
+    }
+  ];
+
+  var acadSteps = [
+    {
+      key:"servico", title:"Com o que você precisa de ajuda?", sub:"O conteúdo continua sendo seu — eu cuido da parte técnica e da orientação.",
+      options:[
+        {v:"Formatação ABNT", d:"Capa, margens, citações, referências e sumário", icon:"📄"},
+        {v:"Criação de slides", d:"Apresentação bonita a partir do seu conteúdo", icon:"🖥️"},
+        {v:"Revisão e ajustes no arquivo", d:"Organizar e deixar o PDF pronto para entregar", icon:"✏️"},
+        {v:"Ajuda com trabalho de extensão", d:"Estrutura, organização e orientação", icon:"🤝"},
+        {v:"Mentoria / orientação", d:"Ajuda passo a passo para você fazer o seu", icon:"🎓"}
+      ]
+    },
+    {
+      key:"prazo", title:"Qual é o seu prazo?", sub:"Assim eu já te digo se dá tempo e qual o melhor caminho.",
+      options:[
+        {v:"Para hoje — urgente", d:"Preciso para hoje", icon:"⚡"},
+        {v:"Para esta semana", d:"Tenho alguns dias", icon:"📅"},
+        {v:"Sem pressa / estou planejando", d:"Quero me organizar com calma", icon:"🗓️"}
+      ]
+    },
+    {
+      key:"tamanho", title:"Quantas páginas ou slides, mais ou menos?", sub:"Pode chutar — é só para estimar o orçamento.",
+      options:[
+        {v:"Até 10 páginas / slides", d:"Trabalho curto", icon:"📑"},
+        {v:"De 11 a 30 páginas / slides", d:"Trabalho médio", icon:"📚"},
+        {v:"Mais de 30 páginas / slides", d:"Trabalho longo", icon:"📖"},
+        {v:"Ainda não sei", d:"Preciso de ajuda para estimar", icon:"🤔"}
+      ]
+    }
+  ];
+
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function stepsFor(){ return state.flow==="camera" ? cameraSteps : acadSteps; }
+  function dataFor(){ return state.flow==="camera" ? state.camera : state.acad; }
+  function totalSteps(){ return stepsFor().length + 1; }
+
+  function setProgress(){
+    var pct;
+    if(!state.flow){ pct = 12; pill.textContent = "Início"; }
+    else if(state.step === 99){ pct = 100; pill.textContent = "Pronto ✓"; }
+    else { pct = Math.round(((state.step+1)/ (totalSteps()+1))*100); pill.textContent = "Passo " + (state.step+1) + " de " + totalSteps(); }
+    bar.style.width = pct + "%";
+  }
+
+  function scrollToFunil(){
+    var f = document.getElementById('funil');
+    var top = f.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 78;
+    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
+
+  function renderHome(){
+    state.flow = null; state.step = 0; setProgress();
+    titleEl.textContent = "Monte seu pedido";
+    subEl.textContent = "Toque em uma opção para começar. No final, a mensagem já vai pronta para o WhatsApp.";
+    body.innerHTML =
+      '<div class="fade">' +
+        '<div class="choice-grid">' +
+          '<button type="button" class="choice" id="chooseCamera">' +
+            '<span class="choice-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>' +
+            '<strong>Câmera de segurança</strong>' +
+            '<span>Faça seu orçamento para casa, apartamento ou comércio. Veja pelo celular, com visão noturna e alerta de movimento.</span>' +
+            '<span class="cta">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+          '</button>' +
+          '<button type="button" class="choice" id="chooseAcad">' +
+            '<span class="choice-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>' +
+            '<strong>Ajuda acadêmica</strong>' +
+            '<span>Formatação ABNT, slides, revisão e orientação para trabalho de extensão — com você como autor, dentro das regras.</span>' +
+            '<span class="cta">Pedir ajuda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('chooseCamera').addEventListener('click', function(){ startFlow('camera'); });
+    document.getElementById('chooseAcad').addEventListener('click', function(){ startFlow('academico'); });
+  }
+
+  function startFlow(flow){
+    state.flow = flow; state.step = 0;
+    titleEl.textContent = flow==="camera" ? "Orçamento — Câmera de segurança" : "Pedido — Ajuda acadêmica";
+    subEl.textContent = flow==="camera" ? "3 perguntas rápidas e seu orçamento já fica pronto." : "3 perguntas rápidas para eu entender seu trabalho e seu prazo.";
+    renderStep();
+    scrollToFunil();
+  }
+
+  function renderStep(){
+    setProgress();
+    var steps = stepsFor();
+    var data = dataFor();
+    if(state.step >= steps.length){
+      var isCam = state.flow==="camera";
+      body.innerHTML =
+        '<div class="fade">' +
+          '<h3 class="q-title">Quase lá! Como posso te chamar?</h3>' +
+          '<p class="q-sub">Seu nome é opcional, mas ajuda a te atender melhor. Se quiser, adicione um detalhe a mais.</p>' +
+          '<div class="field"><label for="fNome">Seu nome (opcional)</label><input id="fNome" type="text" autocomplete="name" placeholder="Ex.: Maria" value="'+esc(data.nome)+'"></div>' +
+          '<div class="field"><label for="fObs">'+(isCam ? 'Algum detalhe do local? (opcional)' : 'Algum detalhe do trabalho? (opcional)')+'</label>' +
+          '<textarea id="fObs" rows="3" placeholder="'+(isCam ? 'Ex.: quero cobrir a entrada e a garagem' : 'Ex.: é um trabalho de extensão, tema é...')+'">'+esc(data.obs)+'</textarea></div>' +
+          '<div class="nav-row">' +
+            '<button type="button" class="btn btn-ghost" id="btnBack">← Voltar</button>' +
+            '<button type="button" class="btn btn-primary" id="btnFinish">Ver minha mensagem →</button>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('btnBack').addEventListener('click', function(){ state.step--; renderStep(); });
+      document.getElementById('btnFinish').addEventListener('click', function(){
+        data.nome = document.getElementById('fNome').value.trim();
+        data.obs = document.getElementById('fObs').value.trim();
+        renderResult();
+      });
+      return;
+    }
+
+    var s = steps[state.step];
+    var current = data[s.key];
+    var optsHtml = s.options.map(function(o){
+      var sel = current===o.v ? ' selected' : '';
+      return '<button type="button" class="opt'+sel+'" aria-pressed="'+(current===o.v?'true':'false')+'" data-v="'+esc(o.v)+'"><span class="emoji-ico" aria-hidden="true">'+o.icon+'</span><span style="flex:1"><b>'+esc(o.v)+'</b><small>'+esc(o.d)+'</small></span><span class="dot" aria-hidden="true"></span></button>';
+    }).join('');
+
+    body.innerHTML =
+      '<div class="fade">' +
+        '<h3 class="q-title">'+esc(s.title)+'</h3>' +
+        '<p class="q-sub">'+esc(s.sub)+'</p>' +
+        '<div class="options" aria-label="'+esc(s.title)+'">'+optsHtml+'</div>' +
+        '<div class="nav-row">' +
+          '<button type="button" class="btn btn-ghost" id="btnBack">'+(state.step===0 ? '← Trocar caminho' : '← Voltar')+'</button>' +
+          '<button type="button" class="btn btn-primary" id="btnNext" '+(current ? '' : 'disabled')+'>Continuar →</button>' +
+        '</div>' +
+      '</div>';
+
+    var opts = body.querySelectorAll('.opt');
+    for(var i=0;i<opts.length;i++){
+      opts[i].addEventListener('click', function(){
+        var v = this.getAttribute('data-v');
+        data[s.key] = v;
+        renderStepSelected(v);
+        setTimeout(function(){
+          state.step++;
+          renderStep();
+        }, 180);
+      });
+    }
+    document.getElementById('btnBack').addEventListener('click', function(){
+      if(state.step===0){ renderHome(); } else { state.step--; renderStep(); }
+    });
+    document.getElementById('btnNext').addEventListener('click', function(){
+      if(!data[s.key]) return;
+      state.step++; renderStep();
+    });
+  }
+
+  function renderStepSelected(v){
+    var opts = body.querySelectorAll('.opt');
+    for(var i=0;i<opts.length;i++){
+      var selected = opts[i].getAttribute('data-v')===v;
+      opts[i].classList.toggle('selected', selected);
+      opts[i].setAttribute('aria-pressed', selected ? 'true' : 'false');
+    }
+    var nb = document.getElementById('btnNext'); if(nb) nb.disabled = false;
+  }
+
+  function buildMessage(){
+    var lines = [];
+    if(state.flow==="camera"){
+      var c = state.camera;
+      lines.push("Olá, Protege Já! Quero um orçamento de câmera de segurança.");
+      lines.push("");
+      lines.push("• Local: " + c.local);
+      lines.push("• Quantidade: " + c.qtd);
+      lines.push("• Instalação: " + c.instalacao);
+      if(c.nome) lines.push("• Meu nome: " + c.nome);
+      if(c.obs) lines.push("• Detalhe: " + c.obs);
+      lines.push("");
+      lines.push("Pode me passar valores e mais informações?");
+    } else {
+      var a = state.acad;
+      lines.push("Olá, Protege Já! Preciso de ajuda acadêmica.");
+      lines.push("");
+      lines.push("• Serviço: " + a.servico);
+      lines.push("• Prazo: " + a.prazo);
+      lines.push("• Tamanho: " + a.tamanho);
+      if(a.nome) lines.push("• Meu nome: " + a.nome);
+      if(a.obs) lines.push("• Detalhe: " + a.obs);
+      lines.push("");
+      lines.push("Pode me passar o orçamento e como funciona?");
+    }
+    return lines.join("\n");
+  }
+
+  function renderResult(){
+    state.step = 99; setProgress();
+    titleEl.textContent = "Sua mensagem está pronta 🎉";
+    subEl.textContent = "Confira abaixo e toque no botão verde para abrir o WhatsApp já com tudo preenchido. É só enviar.";
+    var msg = buildMessage();
+    var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    var isCam = state.flow==="camera";
+    var d = dataFor();
+    var rows = "";
+    if(isCam){
+      rows = '<li><b>Local</b><span>'+esc(d.local)+'</span></li><li><b>Quantidade</b><span>'+esc(d.qtd)+'</span></li><li><b>Instalação</b><span>'+esc(d.instalacao)+'</span></li>';
+    } else {
+      rows = '<li><b>Serviço</b><span>'+esc(d.servico)+'</span></li><li><b>Prazo</b><span>'+esc(d.prazo)+'</span></li><li><b>Tamanho</b><span>'+esc(d.tamanho)+'</span></li>';
+    }
+    if(d.nome) rows += '<li><b>Nome</b><span>'+esc(d.nome)+'</span></li>';
+    if(d.obs) rows += '<li><b>Detalhe</b><span>'+esc(d.obs)+'</span></li>';
+
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2,'0'), mm = String(now.getMinutes()).padStart(2,'0');
+
+    body.innerHTML =
+      '<div class="fade">' +
+        '<div class="wa-preview"><div class="wa-bubble">'+esc(msg).replace(/\n/g,"<br>")+'<time>'+hh+':'+mm+' ✓✓</time></div></div>' +
+        '<ul class="summary-list">'+rows+'</ul>' +
+        '<div class="nav-row">' +
+          '<a class="btn btn-wa" href="'+waUrl+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.5-2.4 1.5-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Enviar no WhatsApp</a>' +
+        '</div>' +
+        '<div class="nav-row">' +
+          '<button type="button" class="btn btn-ghost" id="btnEdit">← Editar respostas</button>' +
+          '<button type="button" class="btn btn-ghost" id="btnCopy">Copiar mensagem</button>' +
+          '<button type="button" class="btn btn-ghost" id="btnRestart">Começar de novo</button>' +
+        '</div>' +
+        '<p class="hint" id="copyHint" style="text-align:center"></p>' +
+      '</div>';
+
+    document.getElementById('btnEdit').addEventListener('click', function(){ state.step = 0; renderStep(); });
+    document.getElementById('btnRestart').addEventListener('click', function(){
+      state.camera = { local:"", qtd:"", instalacao:"", nome:"", obs:"" };
+      state.acad = { servico:"", prazo:"", tamanho:"", nome:"", obs:"" };
+      renderHome();
+      scrollToFunil();
+    });
+    document.getElementById('btnCopy').addEventListener('click', function(){
+      var hint = document.getElementById('copyHint');
+      function done(){ hint.textContent = "Mensagem copiada! Agora é só colar no WhatsApp."; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(msg).then(done).catch(function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta = document.createElement('textarea'); ta.value = msg; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ hint.textContent = "Não consegui copiar automaticamente — segure na mensagem acima para copiar."; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // Hero & Showcase CTAs
+  document.getElementById('heroStartCam').addEventListener('click', function(){ startFlow('camera'); });
+  document.getElementById('heroStartAcad').addEventListener('click', function(){ startFlow('academico'); });
+  document.getElementById('bandCamCta').addEventListener('click', function(){ startFlow('camera'); });
+  document.getElementById('bandAcadCta').addEventListener('click', function(){ startFlow('academico'); });
+  document.getElementById('closingStartBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    scrollToFunil();
+  });
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
